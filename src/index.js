@@ -15,13 +15,6 @@ app.get("/", (req, res) => {
     hello(res)
 });
 
-app.get("/health", (req, res) => {
-    res.json({
-        status: "ok",
-        agent: "News Research Agent",
-    });
-});
-
 app.post("/run", async (req, res) => {
     await newsResearch(res)
 });

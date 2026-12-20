@@ -1,3 +1,6 @@
 export function hello(res) {
-    return res.send("hello world");
+    return res.json({
+        status: "ok",
+        agent: "News Research Agent",
+    });
 }

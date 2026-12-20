@@ -1,15 +1,17 @@
 import express from "express";
-// import { Firestore } from "@google-cloud/firestore";
-
 import { collectNews } from "./collector.js";
 import { analyzeNews } from "./analyzer.js";
-import { NewsResearchInit } from "../database/collectionsInit.js";
 import { NewsResearch } from "../database/index.js";
 
 const app = express();
-// const db = new Firestore();
-
 app.use(express.json());
+
+app.use((req, res, next) => {
+  console.log('Method:', req.method);
+  console.log('URL:', req.url);
+  console.log('Body:', JSON.stringify(req.body, null, 2));
+  next();
+});
 
 function getTaiwanDate() {
     return new Intl.DateTimeFormat("en-CA", {
@@ -19,6 +21,10 @@ function getTaiwanDate() {
         day: "2-digit",
     }).format(new Date());
 }
+
+app.get("/", (req, res) => {
+    res.send("hello world");
+});
 
 app.get("/health", (req, res) => {
     res.json({

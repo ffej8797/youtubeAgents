@@ -1,5 +1,5 @@
 import express from "express";
-import { newsResearch } from "./newsResearch/newsResearch.js";
+import { newsResearch } from "./routes/newsResearch.js";
 import { hello } from "./hello.js";
 
 const app = express();

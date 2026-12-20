@@ -1,7 +1,7 @@
 import { NewsResearch } from "../../database/index.js";
 import { getTaiwanDate } from "../utils.js";
-import { analyzeNews } from "./analyzer.js";
-import { collectNews } from "./collector.js";
+import { analyzeNews } from "../newsResearch/analyzer.js";
+import { collectNews } from "../newsResearch/collector.js";
 
 export async function newsResearch(res) {
     const startTime = Date.now();

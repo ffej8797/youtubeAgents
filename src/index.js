@@ -103,8 +103,10 @@ app.post("/run", async (req, res) => {
     // }
 });
 
-const PORT = process.env.PORT || 8080;
+export default app;
 
-app.listen(PORT, () => {
-    console.log(`News Research Agent running on ${PORT}`);
-});
+// const PORT = process.env.PORT || 8080;
+
+// app.listen(PORT, () => {
+//     console.log(`News Research Agent running on ${PORT}`);
+// });
